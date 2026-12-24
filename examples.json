@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "categories": {
+    "Beginner": [
+      {
+        "name": "LED Blink",
+        "code": "// Blink the built-in LED every second.\nvoid setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(1000);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(1000);\n}\n"
+      },
+      {
+        "name": "Serial Counter",
+        "code": "// Observe the counter using Serial Monitor (9600 baud).\nunsigned long count = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(count++);\n  delay(1000);\n}\n"
+      }
+    ],
+    "Intermediate": [
+      {
+        "name": "Servo Sweep",
+        "code": "// Servo signal on D9. Use a suitable servo supply and common ground.\n#include <Servo.h>\n\nServo motor;\n\nvoid setup() {\n  motor.attach(9);\n}\n\nvoid loop() {\n  for (int angle = 0; angle <= 180; angle += 5) {\n    motor.write(angle);\n    delay(30);\n  }\n  for (int angle = 180; angle >= 0; angle -= 5) {\n    motor.write(angle);\n    delay(30);\n  }\n}\n"
+      }
+    ]
+  }
+}
