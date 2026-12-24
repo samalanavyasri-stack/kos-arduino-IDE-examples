@@ -13,6 +13,10 @@
       {
         "name": "Serial Counter",
         "code": "// Observe the counter using Serial Monitor (9600 baud).\nunsigned long count = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(count++);\n  delay(1000);\n}\n"
+      },
+      {
+        "name": "hc 12 tx rx",
+        "code": "#include <SoftwareSerial.h>\n\n// SoftwareSerial(RX, TX)\n// Pin 2 connects to HC-12 TXD\n// Pin 3 connects to HC-12 RXD\nSoftwareSerial HC12(2, 3);\n\nvoid setup() {\n  // Start serial communication with PC\n  Serial.begin(9600);\n  \n  // Default baud rate for HC-12 is 9600\n  HC12.begin(9600);\n  \n  Serial.println(\"HC-12 Serial Bridge Ready. Type a message...\");\n}\n\nvoid loop() {\n  // Forward incoming data from HC-12 to PC Serial Monitor\n  while (HC12.available()) {\n    Serial.write(HC12.read());\n  }\n\n  // Forward user input from PC Serial Monitor to HC-12 transmitter\n  while (Serial.available()) {\n    HC12.write(Serial.read());\n  }\n}\n"
       }
     ],
     "Intermediate": [
