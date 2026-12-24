@@ -7,6 +7,10 @@
         "code": "// Blink the built-in LED every second.\nvoid setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(1000);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(1000);\n}\n"
       },
       {
+        "name": "Push Button",
+        "code": "// Connect a push button between D2 and GND.\nconst int buttonPin = 2;\n\nvoid setup() {\n  pinMode(buttonPin, INPUT_PULLUP);\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN, digitalRead(buttonPin) == LOW ? HIGH : LOW);\n}\n"
+      },
+      {
         "name": "Serial Counter",
         "code": "// Observe the counter using Serial Monitor (9600 baud).\nunsigned long count = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(count++);\n  delay(1000);\n}\n"
       }
